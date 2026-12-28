@@ -1,0 +1,142 @@
+# Unbound: Flux configuration
+#
+# Created when it is missing. A setting behind a hash sign shows its default:
+# remove the sign to change it. Settings that are left out use the default too.
+
+[network]
+# Port 21025 is Starbound's own. "[::]" listens on IPv4 and IPv6.
+bind = "[::]:21025"
+max_connections = 1024
+# Let players join whose mods differ from the server's.
+allow_assets_mismatch = true
+# Accounts are like Vanilla's: [network.server_users.<account>] with
+# password = "..." and admin = true or false (see the end of this file).
+allow_anonymous_connections = true
+# Only one of the two lists; they are config/whitelist.json and blocklist.json.
+enable_whitelist = false
+enable_blacklist = false
+# An admin-eligible player switches admin mode with /admin.
+allow_admin_commands = true
+allow_admin_commands_from_anyone = false
+anonymous_connections_are_admin = false
+# access_directory = "config"
+# shutdown_grace_millis = 5000
+# read_buffer_bytes = 65536
+# max_wire_packet_bytes = 67108864
+# max_decompressed_packet_bytes = 67108864
+
+[engine]
+# Vanilla lets players switch PvP on. false makes a peaceful server.
+enable_pvp = true
+# When a world is overloaded, lower its ticks per second instead of lagging.
+allow_throttling = false
+# minimum_world_tps = 30.0
+# throttling_target_utilisation = 0.97
+# throttling_trigger_utilisation = 1.0
+# throttling_adjust_interval_millis = 1000
+# throttling_max_downshift_tps_per_second = 4.0
+# throttling_max_upshift_tps_per_second = 1.0
+#
+# Below: how much of a world runs. The defaults behave like Vanilla.
+# true: only the areas around players are loaded, for as long as Vanilla does.
+# vanilla_loaded_area = true
+# player_interest, or all (load complete worlds)
+# world_loading = "player_interest"
+# visible, loaded, all, or disabled
+# npc_ticking = "visible"
+# freeze, coarse, or full: what happens away from players
+# dormant_activity = "freeze"
+# dormant_tick_interval_steps = 60
+# clustered (one check for neighbours) or per_entity
+# entity_culling = "clustered"
+# entity_cluster_size_tiles = 16.0
+# active_entity_radius = 64.0
+# maximum_entity_ticks_per_step = 4096
+# maximum_live_wildlife = 2048
+# live_spawn_cells_per_step = 2
+# live_spawn_entities_per_step = 16
+# live_spawn_attempts_per_entity = 65536
+# dungeon_placement_retries = 10
+# How often `metrics` gets new numbers, and which ticks count as a stall.
+# metrics_publish_interval_millis = 1000
+# tick_stall_threshold_millis = 16.667
+
+[storage]
+# Unsaved changes are written this often.
+checkpoint_seconds = 60
+# full: safest, most disk writes. batch: safe. os: a power cut may cost the last minute.
+durability = "batch"
+# off, fast, default, best, or 1 to 9
+world_compress = "fast"
+# Keep stored records in memory, for example "1GiB". Not a limit for all of Flux.
+# RamStorage = "off"
+# ram_checkpoint_seconds = 600
+# writeback_buffer_mb = 16
+# stage_interval_millis = 1000
+
+[plugins]
+enabled = true
+# Plugins may only use the network when this and their own manifest allow it.
+allow_network = false
+# maximum_hook_millis = 100
+# network_timeout_millis = 5000
+# network_max_response_bytes = 1048576
+# false lists plugins without running them.
+# execute = true
+
+[rcon]
+# Remote console. Change the token before switching it on.
+enabled = false
+bind = "127.0.0.1:21026"
+token = "change-me"
+# max_connections = 8
+
+[logging]
+# error, warn, info, debug, or trace
+level = "info"
+console = true
+file = true
+# auto, always, or never
+# console_color = "auto"
+# A new file begins after this many bytes; 0 for never.
+# max_file_bytes = 67108864
+# source_location = false
+# recent_lines = 2000
+# callback_history = 512
+
+[crash]
+# Crash reports in crashes/, as .zip or plain text.
+enabled = true
+zip = true
+# recent_log_lines = 400
+# recent_callbacks = 128
+
+[lua]
+# vanilla, openstarbound, xstarbound, or auto
+dialect = "vanilla"
+# vanilla, lenient, or unsafe_debug
+# error_policy = "lenient"
+# backend = "auto"
+
+[assets]
+# Regular expressions: asset files to leave out, and files that may differ.
+# path_ignore = []
+# digest_ignore = []
+# strict_dependencies = true
+# cache_json = true
+# maximum_json_cache_entries = 4096
+
+[filesystem]
+# Folders, seen from where Flux is started. Worlds, universe and players are
+# inside of storage_directory.
+# storage_directory = "storage"
+# assets_directory = "assets"
+# mods_directory = "mods"
+# plugins_directory = "plugins"
+# logs_directory = "logs"
+# crash_directory = "crashes"
+# create_missing = true
+
+# [network.server_users.example]
+# password = "choose one"
+# admin = true

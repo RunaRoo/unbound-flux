@@ -1,0 +1,36 @@
+name: check
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release --locked
+      - run: cargo test --locked
+
+  size:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: At most 1000 changed lines
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          lines=$(git diff --numstat "$BASE"...HEAD -- . ':!tests' ':!vendor' ':!Cargo.lock' | awk '{n += $1 + $2} END {print n + 0}')
+          echo "$lines changed lines"
+          if [ "$lines" -gt 1000 ]; then echo "::error::$lines changed lines, 1000 at most. See CONTRIBUTING.md"; exit 1; fi
+          if [ "$lines" -gt 500 ]; then echo "::warning::$lines changed lines, please stay below 500 if you can"; fi

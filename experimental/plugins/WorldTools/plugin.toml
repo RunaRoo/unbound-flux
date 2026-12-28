@@ -1,0 +1,34 @@
+id = "flux.worldtools"
+name = "WorldTools"
+version = "1.0.0"
+author = "Unbound Project"
+description = "Administrative Rust World inspection, protection, persistence, and command-permission tools."
+license = "MIT"
+plugin_api = 1
+class = "server"
+entrypoint = "scripts/main.lua"
+enabled = true
+public = true
+allow_network = false
+required_plugins = []
+optional_plugins = []
+conflicts = []
+hooks = []
+permissions = ["world.read", "world.protection", "world.flush", "permissions.read", "permissions.manage"]
+
+[commands.worldtools]
+handler = "command_worldtools"
+description = "Inspect and protect Rust World regions, flush persistence, and manage command permissions."
+usage = "/worldtools <info|protect|unprotect|reprotect|flush|permissions|grant|revoke> [...]"
+arguments = [
+  "info [x y]",
+  "protect <x1> <y1> <x2> <y2> [dungeonId]",
+  "unprotect <dungeonId>",
+  "reprotect <dungeonId>",
+  "flush",
+  "permissions <connectionId>",
+  "grant <connectionId> <permission>",
+  "revoke <connectionId> <permission>"
+]
+allow_empty = false
+permission = "worldtools.admin"

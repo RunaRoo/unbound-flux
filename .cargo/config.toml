@@ -1,0 +1,6 @@
+# No [target.'cfg(target_os = "jvm")'] rustflags here: they would replace the
+# flags rustc_codegen_jvm needs. getrandom's `custom` backend for the JVM is set
+# in the compiler's own config.toml.
+
+[alias]
+justengine = "build --release --example lunatic --no-default-features --features justengine"

@@ -1,0 +1,11 @@
+{
+  "name": "AniDevWorld",
+  "friendlyName": "Ani Development World",
+  "author": "Unbound Flux",
+  "version": "1.0",
+  "description": "Persistent Terrestrial instance world 'AniDevWorld' (garden/small, the Flux development world's seed). Works on Vanilla servers too. /warp InstanceWorld:AniDevWorld",
+  "priority": 0,
+  "includes": [
+    "base"
+  ]
+}

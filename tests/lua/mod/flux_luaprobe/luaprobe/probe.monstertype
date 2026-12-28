@@ -1,0 +1,37 @@
+{
+  "type" : "luaprobemonster",
+  "shortdescription" : "Probe monster",
+  "description" : "Probe.",
+  "categories" : [ "poptop" ],
+  "parts" : [ "body" ],
+  "animation" : "/luaprobe/probe.animation",
+  "dropPools" : [],
+  "baseParameters" : {
+    "scripts" : [ "/luaprobe/monster.lua" ],
+    "initialScriptDelta" : 1,
+    "metaBoundBox" : [ -1, -1, 1, 1 ],
+    "scale" : 1.0,
+    "mouthOffset" : [ 0.5, 0.25 ],
+    "feetOffset" : [ 0, -1 ],
+    "movementSettings" : {
+      "collisionPoly" : [ [ -0.75, -1 ], [ 0.75, -1 ], [ 0.75, 1 ], [ -0.75, 1 ] ],
+      "mass" : 1.5,
+      "gravityEnabled" : false
+    },
+    "bodyMaterialKind" : "organic",
+    "knockoutTime" : 0.3,
+    "statusSettings" : {
+      "statusProperties" : { "targetMaterialKind" : "organic" },
+      "appliesEnvironmentStatusEffects" : false,
+      "appliesWeatherStatusEffects" : false,
+      "minimumLiquidStatusEffectPercentage" : 0.1,
+      "primaryScriptSources" : [ "/luaprobe/primary.lua" ],
+      "primaryScriptDelta" : 5,
+      "stats" : { "maxHealth" : { "baseValue" : 40 }, "protection" : { "baseValue" : 3 } },
+      "resources" : {
+        "stunned" : { "deltaValue" : -1, "initialValue" : 0 },
+        "health" : { "maxStat" : "maxHealth", "initialPercentage" : 100 }
+      }
+    }
+  }
+}

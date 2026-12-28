@@ -1,0 +1,10 @@
+# Unbound: Flux, terms for running this server
+# EULA Version: 2
+#
+# Flux is free software under the Mozilla Public License 2.0, see LICENSE.txt.
+# It comes without any warranty. It contains no game files: you need your own
+# copy of Starbound, and its terms apply to the game's files.
+#
+# Change "false" below to "true" when you have read this.
+
+eula = false

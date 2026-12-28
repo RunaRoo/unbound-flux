@@ -1,0 +1,9 @@
+{
+  "itemName" : "luaprobeitem",
+  "price" : 10,
+  "rarity" : "Common",
+  "description" : "Probe item.",
+  "shortdescription" : "Probe",
+  "inventoryIcon" : "/humanoid/human/malebody.png:idle.1",
+  "builder" : "/luaprobe/builder.lua"
+}

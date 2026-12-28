@@ -1,0 +1,18 @@
+/target/
+/target-*/
+/releases/
+__pycache__/
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# What a server makes when it is started here
+/assets/*.pak
+/mods/
+/plugins/
+/storage/
+/logs/
+/crashes/
+/reports/
+/worldgen_tuning/

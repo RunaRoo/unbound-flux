@@ -1,0 +1,6 @@
+{
+  "type" : "luaprobe",
+  "scripts" : [ "/luaprobe/stagehand.lua" ],
+  "scriptDelta" : 1,
+  "keepAlive" : true
+}

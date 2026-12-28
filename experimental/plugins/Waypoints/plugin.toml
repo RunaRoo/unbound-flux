@@ -1,0 +1,23 @@
+id = "flux.waypoints"
+name = "Waypoints"
+version = "1.0.0"
+author = "Unbound Project"
+description = "Per-player named world waypoints"
+license = "MIT"
+plugin_api = 1
+class = "server"
+entrypoint = "scripts/main.lua"
+enabled = true
+public = true
+allow_network = false
+required_plugins = []
+optional_plugins = ["flux.roles"]
+conflicts = []
+hooks = []
+
+[commands.wp]
+handler = "command_wp"
+description = "Create, inspect, list, remove, or travel to a personal waypoint."
+usage = "/wp <list|set|remove|tp|info> [name]"
+arguments = ["list", "set <name>", "remove <name>", "tp <name>", "info <name>"]
+allow_empty = false

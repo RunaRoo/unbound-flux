@@ -1,0 +1,253 @@
+{
+  "reference": "StarActiveItem::shieldPolys / forceRegions",
+  "cases": [
+    {
+      "hand": 0,
+      "facing": -1,
+      "handPosition": [
+        -0.5,
+        2
+      ],
+      "shields": [
+        [
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            0.5,
+            3
+          ]
+        ]
+      ],
+      "directRadial": [
+        8,
+        9
+      ],
+      "itemDirectional": [
+        [
+          11.5,
+          23
+        ],
+        [
+          10.5,
+          24
+        ],
+        [
+          10.5,
+          23
+        ]
+      ],
+      "itemRadial": [
+        10.5,
+        23
+      ],
+      "itemGradient": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "hand": 0,
+      "facing": 1,
+      "handPosition": [
+        -0.5,
+        3
+      ],
+      "shields": [
+        [
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            -1.5,
+            4
+          ]
+        ]
+      ],
+      "directRadial": [
+        8,
+        9
+      ],
+      "itemDirectional": [
+        [
+          8.5,
+          24
+        ],
+        [
+          8.5,
+          25
+        ],
+        [
+          7.5,
+          24
+        ]
+      ],
+      "itemRadial": [
+        8.5,
+        24
+      ],
+      "itemGradient": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "hand": 1,
+      "facing": -1,
+      "handPosition": [
+        0.5,
+        3
+      ],
+      "shields": [
+        [
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            1.5,
+            4
+          ]
+        ]
+      ],
+      "directRadial": [
+        8,
+        9
+      ],
+      "itemDirectional": [
+        [
+          12.5,
+          24
+        ],
+        [
+          11.5,
+          25
+        ],
+        [
+          11.5,
+          24
+        ]
+      ],
+      "itemRadial": [
+        11.5,
+        24
+      ],
+      "itemGradient": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "hand": 1,
+      "facing": 1,
+      "handPosition": [
+        0.5,
+        2
+      ],
+      "shields": [
+        [
+          [
+            7,
+            8
+          ]
+        ],
+        [
+          [
+            -0.5,
+            3
+          ]
+        ]
+      ],
+      "directRadial": [
+        8,
+        9
+      ],
+      "itemDirectional": [
+        [
+          9.5,
+          23
+        ],
+        [
+          9.5,
+          24
+        ],
+        [
+          8.5,
+          23
+        ]
+      ],
+      "itemRadial": [
+        9.5,
+        23
+      ],
+      "itemGradient": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ]
+    }
+  ]
+}

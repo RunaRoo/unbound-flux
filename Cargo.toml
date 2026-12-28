@@ -1,0 +1,127 @@
+[package]
+name = "unbound-flux"
+version = "0.38.2"
+edition = "2024"
+license = "MPL-2.0"
+description = "Starbound server in Rust"
+publish = false
+default-run = "unbound-flux"
+build = "build.rs"
+
+[features]
+# Default personality: pure-Rust server. Everything else is opt-in and is
+# compiled/tested only when explicitly requested.
+default = ["runtime-tokio", "rustlua", "terminal-ui"]
+
+# --- Async runtime (select exactly one for native builds) -------------------
+runtime-tokio = ["dep:tokio", "dep:async-net", "dep:ctrlc", "nonblocking-file-logging"]
+runtime-smol = ["dep:smol", "dep:async-net", "dep:ctrlc", "nonblocking-file-logging"]
+
+# --- Gameplay Lua backends --------------------------------------------------
+# Reference implementation: pure-Rust interpreter, guaranteed behaviour.
+rustlua = ["dep:luars"]
+# Speed-first Luau interpreter + JIT (C++). Administrator opt-in; may differ
+# from the reference in edge cases.
+"superfast-lua" = ["dep:mlua", "mlua/luau", "mlua/luau-jit", "mlua/vendored"]
+# PUC-Rio Lua 5.3 through mlua. Optional compatibility/reference VM.
+cpplua = ["dep:mlua", "mlua/lua53", "mlua/vendored"]
+# Compatibility aliases for older build scripts/configuration.
+clua = ["cpplua"]
+superfastlua = ["superfast-lua"]
+lua-rust = ["rustlua"]
+lua-c = ["cpplua"]
+
+# Everything for the people who work on Flux: files under reports/
+# (PerformanceReport with its tick trace, LuaReport, protocol, World and memory
+# reports), the World self-check at start, /inspect, /worldmap, /selftest and
+# --bus-bridge. The metrics themselves (TPS, tick budget, `metrics`,
+# `sysreport`, `worldstats`) are always there.
+# cargo build --release --features debug
+debug = []
+
+# --- Opt-in subsystems (kept, not in default) ------------------------------
+# High-level agent interface (LLM/bot players). In development.
+llm-interface = []
+# Extended 128-bit universe coordinates (Magma-only storage format; does not
+# alter the Vanilla 1.4.4 wire format). In development.
+"128bit" = []
+# Deep engine extension registry (mixin-style). FROZEN: no new work.
+spin-api = []
+# Optional distribution-time EULA / license startup gate.
+eula = []
+# Optional external WorldGen tuning module.
+overhauledworldgen = []
+
+# --- Platform / distribution personalities ----------------------------------
+# Native logging helper (background writer). jvm-dist omits it.
+nonblocking-file-logging = ["dep:tracing-appender"]
+# Native terminal dashboard.
+terminal-ui = ["dep:crossterm", "dep:ratatui"]
+# Experimental: Flux as Java class files, by way of WebAssembly (jvm/README.md).
+# Selects neither native async runtime; src/jvmcompat/ supplies platform glue.
+jvm-dist = []
+# Native macOS dashboard host (supervises the pure-Rust server binary).
+gui = []
+# Opt-in Obsidian/Lunatic client-engine cdylib target (future Magma).
+justengine = []
+
+
+# macOS AppKit dashboard supervising the server binary (scripts/build-macos-app.py).
+[[bin]]
+name = "unbound-flux-macos"
+path = "src/macosapp.rs"
+required-features = ["gui"]
+
+[[example]]
+name = "lunatic"
+path = "src/obsidian.rs"
+crate-type = ["cdylib"]
+required-features = ["justengine"]
+
+[dependencies]
+anyhow = "1"
+async-channel = "2"
+bincode = "1"
+async-lock = "3"
+async-net = { version = "2", optional = true }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+clap = { version = "4", features = ["derive"] }
+crossterm = { version = "0.29", optional = true }
+ctrlc = { version = "3", optional = true }
+futures-lite = "2"
+getrandom = "0.3"
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# No "shared-proto": it never frees the code of a loaded script, and only
+# scripts loaded from disk files (Flux has none) are ever reused by it.
+luars = { version = "0.26.2", optional = true, features = ["serde", "sandbox"] }
+mlua = { version = "0.12", optional = true, features = ["async", "send", "serde", "anyhow"] }
+ratatui = { version = "0.29", optional = true }
+regex = "1"
+smallvec = "1"
+sha2 = "0.10"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-appender = { version = "0.2", optional = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+zip = { version = "0.6", default-features = false, features = ["deflate"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "signal", "time", "sync"], optional = true }
+smol = { version = "2", optional = true }
+
+[build-dependencies]
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+
+# luars 0.26.2 with fixes: a metamethod result written after a possible
+# stack reallocation (vendor/luars-0.26.2/src/lua_vm/execute/metamethod.rs,
+# call_tm_res_into), __newindex not asked for `t.key = nil` on an absent key
+# (native_table.rs, NilAbsent), and Lua 5.3 answers where luars follows 5.5:
+# table.concat and tostring write 1.0 as "1.0", arithmetic on strings gives
+# floats, math.modf gives an integer when it fits, gsub checks open captures
+# only for a replacement with %. Drop once upstream has them.
+# Added: LuaState::instantiate_chunk (one compiled script, many contexts),
+# Lua::idle_gc (collection between scripts, within a time budget).
+# WebAssembly with WASI uses the normal clock and files (platform_time.rs, stdlib/io).
+[patch.crates-io]
+luars = { path = "vendor/luars-0.26.2" }

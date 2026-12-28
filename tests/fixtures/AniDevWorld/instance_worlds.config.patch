@@ -1,0 +1,105 @@
+[
+  {
+    "op": "add",
+    "path": "/AniDevWorld",
+    "value": {
+      "type": "Terrestrial",
+      "seed": 4704108147901732113,
+      "planetType": "garden",
+      "planetSize": "small",
+      "persistent": true,
+      "beamUpRule": "Surface",
+      "disableDeathDrops": false,
+      "spawningEnabled": true,
+      "useUniverseClock": true,
+      "worldProperties": {},
+      "skyParameters": {
+        "seed": -158741631037118888,
+        "dayLength": 745.3033447265625,
+        "satellites": [],
+        "horizonImages": [],
+        "horizonClouds": true,
+        "skyType": "atmospheric",
+        "skyColoring": {
+          "dayColors": [
+            [
+              115,
+              224,
+              255
+            ],
+            [
+              255,
+              255,
+              255
+            ]
+          ],
+          "mainColor": [
+            255,
+            255,
+            255
+          ],
+          "morningLightColor": [
+            140,
+            71,
+            0
+          ],
+          "eveningColors": [
+            [
+              125,
+              17,
+              158
+            ],
+            [
+              210,
+              52,
+              50
+            ]
+          ],
+          "morningColors": [
+            [
+              242,
+              120,
+              0
+            ],
+            [
+              255,
+              230,
+              176
+            ]
+          ],
+          "nightLightColor": [
+            40,
+            20,
+            60
+          ],
+          "nightColors": [
+            [
+              24,
+              38,
+              53,
+              80
+            ],
+            [
+              58,
+              42,
+              70,
+              160
+            ]
+          ],
+          "dayLightColor": [
+            200,
+            200,
+            200
+          ],
+          "eveningLightColor": [
+            160,
+            120,
+            180
+          ]
+        },
+        "spaceLevel": 1700,
+        "surfaceLevel": 1100
+      }
+    }
+  }
+]

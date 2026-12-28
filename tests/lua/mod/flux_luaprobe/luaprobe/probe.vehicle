@@ -1,0 +1,14 @@
+{
+  "name" : "luaprobevehicle",
+  "script" : "/luaprobe/vehicle.lua",
+  "boundBox" : [ -2, -2, 2, 2 ],
+  "slaveControlTimeout" : 2.0,
+  "slaveControlHeartbeat" : 1.0,
+  "animation" : "/luaprobe/probe.animation",
+  "loungePositions" : { "seat" : { "part" : "body", "partAnchor" : "tip", "orientation" : "sit" } },
+  "movementSettings" : {
+    "collisionPoly" : [ [ -1, -1 ], [ 1, -1 ], [ 1, 1 ], [ -1, 1 ] ],
+    "mass" : 4,
+    "gravityEnabled" : false
+  }
+}

@@ -1,0 +1,33 @@
+# Differences between Vanilla and Flux that are known and accepted.
+# script kind (regex) | case (regex)  # why
+# Order of Vanilla's hash maps and hash sets; Flux sorts them.
+.* | ^root\.(itemConfig|itemTags|recipesForItem|npcVariant|npcPortrait|monsterPortrait|collectables|createItem)\(  # hash order
+.* | ^sb\.printJson\(\{  # hash order
+.* | ^sb\.printJson\(root\.assetJson\("/farming\.config"\)\)$  # hash order
+.* | ^npc\.humanoidIdentity\(  # hash order inside the colour directives
+.* | ^world\.entityPortrait\(  # hash order inside the colour directives; the pose of that tick
+# NaN and infinity: Vanilla casts them with undefined results.
+.* | 0/0|^math\.(sqrt|modf)\(-1|^1 / 0$  # not a number
+# Random or per-run values.
+.* | ^monster\.uniqueParameters\(|^config\.getParameter\(""\)$  # "aggressive" is random when not given
+.* | ^world\.spawnItem\("nothing", base\)$|^world\.entity(Line)?Query\(\{3,4\},\{5,6\}\)$  # entity ids
+.* | world\.itemDropQuery\(base, 20\)|entityCurrency\(id, "money"\)  # drops picked up by then
+.* | ^END$  # number of calls
+# Timing.
+.* | world\.sendEntityMessage\((987654|ids\.crate)  # Flux answers a tick later
+.* | ^world\.loadUniqueEntity\("luaprobe-monster"\)  # Vanilla knows the new id a tick later
+.* | ^mcontroller\.rotation\(  # the tick it is read in
+.* | ^world\.fidelity\(  # Vanilla lowers it under load
+# The probe's stagehand stands at (0, 0), in no loaded sector. Flux loads the
+# sector of such a keep-alive entity, Vanilla only keeps a loaded one.
+.* | \{3,4\},(\{5,6\}|'x')|^world\.(regionActive\(\{ 5, 5|material\(\{ 1\.7)|^entity\.entityInSight\(entity\.id\(\)\)$  # unloaded sector
+# Not masked, only seen with Frackin' Universe (-FuPak): "burning" one tick later
+# (Vanilla starts and ends effect scripts inside the call, Flux in the status
+# update) and npc.getItemSlot (FU picks isAmmoBased with an unseeded math.random).
+# Known gaps.
+.* | createBiome\("forest", 5, 0, 1\)  # Flux leaves itemDistributions empty; no game script reads them
+.* | ^probe\.grid\(function\(p\) return world\.biomeBlocksAt  # x = 0 has no block biome in Vanilla
+.* | ^probe\.grid\(function\(p\) return world\.lineTileCollisionPoint  # one point has two more digits; not traced
+.* | ^mcontroller\.pathfinding\(\)$  # Flux has a path after the first call, Vanilla after the next; not traced
+.* | ^effect\.addStatModifierGroup\(\{\}\)$  # opaque id
+builder | ^global root\.  # item build scripts get no NPC, monster, tech, biome or dungeon functions

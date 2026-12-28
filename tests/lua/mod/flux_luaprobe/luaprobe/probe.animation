@@ -1,0 +1,35 @@
+{
+  "animatedParts" : {
+    "stateTypes" : {
+      "body" : {
+        "default" : "off",
+        "states" : {
+          "off" : { "frames" : 1, "properties" : { "value" : 1 } },
+          "on" : { "frames" : 2, "cycle" : 100, "mode" : "loop", "properties" : { "value" : [ 1, 2.5, "x" ] } }
+        }
+      }
+    },
+    "parts" : {
+      "body" : {
+        "properties" : {
+          "zLevel" : 0,
+          "image" : "/humanoid/human/malebody.png:idle.1",
+          "offset" : [ 0.5, 1 ],
+          "transformationGroups" : [ "group" ],
+          "tip" : [ 2, 1 ],
+          "area" : [ [ 0, 0 ], [ 2, 0 ], [ 2, 2 ] ]
+        },
+        "partStates" : { "body" : { "on" : { "properties" : { "tip" : [ 3, 1 ] } } } }
+      },
+      "arm" : {
+        "properties" : { "zLevel" : 1, "rotationGroup" : "turn", "rotationCenter" : [ 1, 0 ], "tip" : [ 2, 0 ] }
+      }
+    }
+  },
+  "transformationGroups" : { "group" : {} },
+  "rotationGroups" : { "turn" : { "angularVelocity" : 1.0, "rotationCenter" : [ 1, 0 ] } },
+  "particleEmitters" : { "dust" : { "active" : false, "emissionRate" : 1, "particles" : [] } },
+  "lights" : { "lamp" : { "active" : false, "position" : [ 0, 0 ], "color" : [ 10, 20, 30 ] } },
+  "sounds" : { "hum" : [ "/sfx/gun/ar1.ogg" ] },
+  "effects" : { "glow" : { "type" : "flash", "time" : 0.25, "directives" : "fade=ffffff;0.5" } }
+}

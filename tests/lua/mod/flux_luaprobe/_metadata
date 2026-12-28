@@ -1,0 +1,8 @@
+{
+  "name" : "flux_luaprobe",
+  "friendlyName" : "Bot test Lua probe",
+  "description" : "Test-only: runs the same Lua API calls on Vanilla and Flux and logs every answer. See tests/lua.",
+  "author" : "Project Unbound",
+  "version" : "1",
+  "priority" : 0
+}

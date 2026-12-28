@@ -1,0 +1,15 @@
+{
+  "itemName" : "luaprobeactive",
+  "price" : 10,
+  "rarity" : "Rare",
+  "category" : "tool",
+  "description" : "Probe item.",
+  "shortdescription" : "Probe",
+  "inventoryIcon" : "/humanoid/human/malebody.png:idle.1",
+  "itemTags" : [ "weapon" ],
+  "twoHanded" : false,
+  "probe" : { "list" : [ 1, 2 ], "int" : 1, "float" : 1.5 },
+  "animation" : "/luaprobe/probe.animation",
+  "scripts" : [ "/luaprobe/activeitem.lua" ],
+  "scriptDelta" : 1
+}

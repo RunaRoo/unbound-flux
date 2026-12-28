@@ -1,0 +1,7 @@
+{
+  "type" : "luaprobenpc",
+  "baseType" : "villager",
+  "scripts" : [ "/luaprobe/npc.lua" ],
+  "initialScriptDelta" : 1,
+  "scriptConfig" : {}
+}

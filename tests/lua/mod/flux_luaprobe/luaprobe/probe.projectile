@@ -1,0 +1,14 @@
+{
+  "projectileName" : "luaprobeprojectile",
+  "physics" : "bullet",
+  "image" : "/projectiles/invisibleprojectile/invisibleprojectile.png",
+  "animationCycle" : 1,
+  "frameNumber" : 1,
+  "speed" : 0,
+  "power" : 5,
+  "damageKind" : "nodamage",
+  "damageType" : "NoDamage",
+  "timeToLive" : 120,
+  "scripts" : [ "/luaprobe/projectile.lua" ],
+  "scriptDelta" : 1
+}
