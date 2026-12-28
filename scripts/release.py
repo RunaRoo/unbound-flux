@@ -26,7 +26,8 @@ START
   2. Put server mods (.pak) into "mods". Optional.
   3. Run {start}.
   4. In Starbound, turn on "Allow Assets Mismatch" in the options.
-  5. Join Game, address of this PC, port 21025.
+  5. New character: tick "Skip intro mission", the intro is not finished yet.
+  6. Join Game, address of this PC, port 21025.
 
 {linux}GOOD TO KNOW
   - Settings are in config/flux.toml. "help" in the console lists the commands.

@@ -5,6 +5,7 @@ intro to the final boss, with several players, and nothing that was built or sto
 
 ## Next
 
+- The intro mission: the Matter Manipulator cannot be picked up, a background is missing
 - The same checksum of the assets as the game, so that joining needs no option
 - Playing the story after the first chapter, end to end
 - Colonies: deeds, tenants, rent
