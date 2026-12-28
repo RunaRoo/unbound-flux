@@ -26,7 +26,7 @@ START
   2. Put server mods (.pak) into "mods". Optional.
   3. Run {start}.
   4. In Starbound, turn on "Allow Assets Mismatch" in the options.
-  5. New character: tick "Skip intro mission", the intro is broken in this version.
+  5. New character: tick "Skip intro mission", the intro is not complete yet.
   6. Join Game, address of this PC, port 21025.
 
 {linux}GOOD TO KNOW

@@ -5,7 +5,7 @@ intro to the final boss, with several players, and nothing that was built or sto
 
 ## Next
 
-- The intro mission, which is broken now
+- The intro mission: with mods the ceremony on the stage may not start
 - The same checksum of the assets as the game, so that joining needs no option
 - Playing the story after the first chapter, end to end
 - Colonies: deeds, tenants, rent

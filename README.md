@@ -39,7 +39,9 @@ Server mods (`.pak`) go into `mods`.
 
 ## Known issues
 
-- **The intro mission is broken.** Tick **Skip intro mission** when you create a character.
+- **The intro mission is not fully complete yet.** With mods, the ceremony on the stage may not
+  start, and then the mission cannot be finished. Tick **Skip intro mission** when you create a
+  character.
 - **The game and Flux calculate different checksums for the same assets.** So the game refuses
   to join until **Allow Assets Mismatch** is on in its options. It stays on after that.
 
