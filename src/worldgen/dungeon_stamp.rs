@@ -828,11 +828,18 @@ fn read_tmx_part(assets: &AssetDatabase, path: &str) -> Result<PartMap> {
 
                     let image_x = property_f32(&combined_properties, "imagePositionX")?.unwrap_or(0.0) / 8.0;
                     let image_y = property_f32(&combined_properties, "imagePositionY")?.unwrap_or(0.0) / 8.0;
-                    let mut tile = tile_from_tiled_properties(combined_properties, tile_layer)?;
                     let origin_x = (object.get("x").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
                     let origin_y = (object.get("y").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
                     let origin_x = origin_x - image_x.trunc() as i32;
                     let origin_y = origin_y + image_y.trunc() as i32;
+                    let object_width = (object.get("width").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
+                    let object_height = (object.get("height").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
+                    let stagehand_zone = object_properties.contains_key("stagehand")
+                        .then(|| stagehand_zone([origin_x, origin_y], [object_width, object_height]));
+                    if let Some((_, area)) = stagehand_zone {
+                        combined_properties.entry("broadcastArea").or_insert_with(|| JsonValue::from(area.to_vec()));
+                    }
+                    let mut tile = tile_from_tiled_properties(combined_properties, tile_layer)?;
                     if let Some(points) = object.get("polyline").and_then(JsonValue::as_array) {
                         let group = format!("_polylineWire{}", object.get("id").and_then(JsonValue::as_u64).unwrap_or(0));
                         tile.brushes.push(Brush::Entity {
@@ -850,19 +857,14 @@ fn read_tmx_part(assets: &AssetDatabase, path: &str) -> Result<PartMap> {
                             if tile.connector.is_some() { object_group_connectors.push(TilePos::new(px, py)); }
                             merge_tile(&mut output, TilePos::new(px, py), tile.clone());
                         }
-                    } else if object_properties.contains_key("stagehand") {
-                        let object_width = (object.get("width").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
-                        let object_height = (object.get("height").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
-                        let x = origin_x + object_width / 2;
-                        let y = height - (origin_y + object_height / 2).max(0);
+                    } else if let Some(([x, map_y], _)) = stagehand_zone {
+                        let y = height - map_y;
                         if tile.connector.is_some() { object_group_connectors.push(TilePos::new(x, y)); }
                         merge_tile(&mut output, TilePos::new(x, y), tile);
                     } else if object.contains_key("gid") {
                         if tile.connector.is_some() { object_group_connectors.push(TilePos::new(origin_x, height - origin_y)); }
                         merge_tile(&mut output, TilePos::new(origin_x, height - origin_y), tile);
                     } else {
-                        let object_width = (object.get("width").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
-                        let object_height = (object.get("height").and_then(JsonValue::as_f64).unwrap_or(0.0) / 8.0).trunc() as i32;
                         let width_tiles = object_width.max(1);
                         let height_tiles = object_height.max(1);
                         // TMXObject::forEachTile (Rectangle): x outer, y inner.
@@ -892,6 +894,18 @@ fn read_tmx_part(assets: &AssetDatabase, path: &str) -> Result<PartMap> {
     }
     tile_layer_connectors.extend(object_group_connectors);
     Ok((width, height, output, tile_layer_connectors))
+}
+
+/// Where a stagehand drawn as a rectangle on a Tiled map stands (map tiles,
+/// y down) and the `broadcastArea` Vanilla gives it: the rectangle around its
+/// centre. TMXObject::TMXObject takes the integer centre for the area,
+/// TMXObject::forEachTile rounds the y of the position up; neither flips y.
+fn stagehand_zone(origin: [i32; 2], size: [i32; 2]) -> ([i32; 2], [i32; 4]) {
+    let far = [origin[0] + size[0], origin[1] + size[1]];
+    let center = [(origin[0] + far[0]) / 2, (origin[1] + far[1]) / 2];
+    let area = [origin[0] - center[0], origin[1] - center[1], far[0] - center[0], far[1] - center[1]];
+    let position_y = ((origin[1] + far[1]) as f32 / 2.0).ceil() as i32;
+    ([center[0], position_y], area)
 }
 
 fn read_tmx_layer_gids(
@@ -1871,5 +1885,11 @@ mod tests {
         assert_eq!(property_f32(&merged, "imagePositionY").unwrap(), Some(8.0));
     }
 
-
+    #[test]
+    fn a_stagehand_zone_is_the_rectangle_drawn_on_the_map() {
+        // 74 x 41 tiles at (462, 148): odd height, the position rounds up.
+        assert_eq!(stagehand_zone([462, 148], [74, 41]), ([499, 169], [-37, -20, 37, 21]));
+        // Even size: the same centre for both.
+        assert_eq!(stagehand_zone([10, 20], [8, 6]), ([14, 23], [-4, -3, 4, 3]));
+    }
 }

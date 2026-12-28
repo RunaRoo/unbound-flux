@@ -16,6 +16,8 @@
 - Fewer disk writes: the universe clock was saved every 10 seconds, by a world's own
   tick; it is saved with everything else now (`checkpoint_seconds`). Chests are no longer
   saved every minute when only their ageing timer moved.
+- Trigger zones in dungeons and missions have the size drawn on the map. They were always
+  10 x 10 blocks, so the ceremony of the intro did not start when a player walked in.
 - A server killed in the middle of saving a world's JSON lost that file (its chests or
   objects); the new version or the backup is used now.
 

@@ -24,8 +24,7 @@ You need your own copy of Starbound. Flux contains no game files.
 2. Copy `packed.pak` from `steamapps/common/Starbound/assets` into the `assets` folder.
 3. Start Flux.
 4. In Starbound, open Options and turn on **Allow Assets Mismatch**.
-5. For a new character, tick **Skip intro mission**.
-6. Join Game, address of the server, port 21025.
+5. Join Game, address of the server, port 21025.
 
 Settings are in `config/flux.toml`, `help` in the console lists the commands.
 Server mods (`.pak`) go into `mods`.
@@ -39,9 +38,8 @@ Server mods (`.pak`) go into `mods`.
 
 ## Known issues
 
-- **The intro mission is not fully complete yet.** With mods, the ceremony on the stage may not
-  start, and then the mission cannot be finished. Tick **Skip intro mission** when you create a
-  character.
+- **The intro mission was repaired just before this version.** If the ceremony on the stage does
+  not start, please report it. You can also tick **Skip intro mission** when you create a character.
 - **The game and Flux calculate different checksums for the same assets.** So the game refuses
   to join until **Allow Assets Mismatch** is on in its options. It stays on after that.
 
