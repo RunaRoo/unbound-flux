@@ -7,11 +7,11 @@
 Flux is a dedicated multiplayer server for Starbound 1.4.4. It replaces the server that comes with
 the game: players join with the normal game, and mods (`.pak`) can be used. On the outside it
 aims to behave exactly like the original server, on the inside it is a different engine,
-called Lunatic Engine. It runs on Windows and Linux.
+called Lunatic Engine. It runs on Windows, Linux and macOS (Apple Silicon).
 
-**This is an alpha version and a hobby project of one person.** The intro and the first
-story chapter can be played through. The rest of the story, colonies and long games with
-many players are not fully tested. Make backups of your `storage` folder.
+**This is an alpha version and a hobby project of one person.** The story after the first
+chapter, colonies and long games with many players are not fully tested. Make backups of
+your `storage` folder, and read the [known issues](#known-issues).
 
 Flux is written with much help from AI tools (Claude and ChatGPT) and checked with
 automatic tests and by comparing it with the original server.
@@ -22,7 +22,10 @@ You need your own copy of Starbound. Flux contains no game files.
 
 1. Download the zip for your system from the releases page, or build it (below).
 2. Copy `packed.pak` from `steamapps/common/Starbound/assets` into the `assets` folder.
-3. Start Flux. In Starbound: Join Game, address of the server, port 21025.
+3. Start Flux.
+4. In Starbound, open Options and turn on **Allow Assets Mismatch**.
+5. For a new character, tick **Skip intro mission**.
+6. Join Game, address of the server, port 21025.
 
 Settings are in `config/flux.toml`, `help` in the console lists the commands.
 Server mods (`.pak`) go into `mods`.
@@ -31,7 +34,14 @@ Server mods (`.pak`) go into `mods`.
 |---|---|
 | `flux-<version>-windows-x64`, `windows-x32`, `linux-x64` | started and tested |
 | `flux-<version>-linux-x32`, `linux-arm64` | compiled only, please report if it works |
+| macOS on Apple Silicon (arm64) | compiled and worked, no download yet: build it yourself (below) |
 | `flux-<version>-endeavour-java` | a "what if" build for Java 11+, can be slow, see [jvm](jvm/README.md) |
+
+## Known issues
+
+- **The intro mission is broken.** Tick **Skip intro mission** when you create a character.
+- **The game and Flux calculate different checksums for the same assets.** So the game refuses
+  to join until **Allow Assets Mismatch** is on in its options. It stays on after that.
 
 ## Build it
 

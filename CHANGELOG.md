@@ -19,7 +19,7 @@
 - A server killed in the middle of saving a world's JSON lost that file (its chests or
   objects); the new version or the backup is used now.
 
-## 0.38.1 (2026-12-25) — first release: Protectorate intro and first story chapter play through
+## 0.38.1 (2026-12-25) — first release
 
 - `config/flux.toml` for new servers shows what admins change; all other settings are
   there with their defaults, switched off by a `#`. Settings without any effect are gone

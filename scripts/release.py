@@ -24,7 +24,10 @@ START
   1. Copy packed.pak from your own Starbound (steamapps/common/Starbound/assets)
      into the "assets" folder here. Flux contains no game files.
   2. Put server mods (.pak) into "mods". Optional.
-  3. Run {start}. In Starbound: Join Game, address of this PC, port 21025.
+  3. Run {start}.
+  4. In Starbound, turn on "Allow Assets Mismatch" in the options.
+  5. New character: tick "Skip intro mission", the intro is broken in this version.
+  6. Join Game, address of this PC, port 21025.
 
 {linux}GOOD TO KNOW
   - Settings are in config/flux.toml. "help" in the console lists the commands.
